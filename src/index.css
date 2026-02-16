@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Numo Design System - Enterprise WFM Scheduler */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Numo Base - Clean whites and subtle grays */
+    --background: 0 0% 98%;
+    --foreground: 220 14% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 10%;
+
+    /* Professional Blue Accent */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 14% 40%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 220 14% 94%;
+    --accent-foreground: 220 14% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Subtle borders for clean UI */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Scheduler-specific tokens */
+    --scheduler-grid-border: 220 13% 93%;
+    --scheduler-header-bg: 220 14% 97%;
+    --scheduler-cell-hover: 220 14% 96%;
+    --scheduler-today-bg: 217 91% 97%;
+    --scheduler-weekend-bg: 220 14% 98.5%;
+    
+    /* Shift type colors */
+    --shift-standard: 142 76% 36%;
+    --shift-standard-bg: 142 76% 95%;
+    --shift-standard-border: 142 76% 85%;
+    
+    --shift-external: 217 91% 60%;
+    --shift-external-bg: 217 91% 95%;
+    --shift-external-border: 217 91% 80%;
+    
+    --shift-wish: 45 93% 47%;
+    --shift-wish-bg: 45 93% 95%;
+    --shift-wish-border: 45 93% 80%;
+    
+    /* Vacation colors - Orange theme */
+    --vacation: 25 95% 53%;
+    --vacation-bg: 25 95% 95%;
+    --vacation-border: 25 95% 75%;
+    
+    /* Absence colors */
+    --absence: 25 95% 50%;
+    --absence-bg: 25 95% 96%;
+    --absence-border: 25 95% 80%;
+    
+    --absence-allowed: 45 90% 50%;
+    --absence-allowed-bg: 45 93% 96%;
+    --absence-allowed-border: 45 90% 75%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 14% 10%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 14% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 220 14% 8%;
+    --foreground: 220 14% 96%;
+
+    --card: 220 14% 10%;
+    --card-foreground: 220 14% 96%;
+
+    --popover: 220 14% 10%;
+    --popover-foreground: 220 14% 96%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 16%;
+    --secondary-foreground: 220 14% 80%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 14% 18%;
+    --accent-foreground: 220 14% 96%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 217 91% 60%;
+
+    --scheduler-grid-border: 220 14% 16%;
+    --scheduler-header-bg: 220 14% 10%;
+    --scheduler-cell-hover: 220 14% 14%;
+    --scheduler-today-bg: 217 91% 15%;
+    --scheduler-weekend-bg: 220 14% 9%;
+    
+    --shift-standard: 142 76% 45%;
+    --shift-standard-bg: 142 76% 15%;
+    --shift-standard-border: 142 76% 30%;
+    
+    --shift-external: 217 91% 55%;
+    --shift-external-bg: 217 91% 15%;
+    --shift-external-border: 217 91% 35%;
+    
+    --shift-wish: 45 93% 55%;
+    --shift-wish-bg: 45 93% 15%;
+    --shift-wish-border: 45 93% 35%;
+    
+    --vacation: 25 95% 60%;
+    --vacation-bg: 25 95% 15%;
+    --vacation-border: 25 95% 40%;
+
+    --sidebar-background: 220 14% 8%;
+    --sidebar-foreground: 220 14% 96%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 16%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 220 14% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Scheduler-specific utility classes */
+  .scheduler-grid-cell {
+    @apply border-r border-b transition-colors duration-150;
+    border-color: hsl(var(--scheduler-grid-border));
+  }
+
+  .scheduler-grid-cell:hover {
+    background-color: hsl(var(--scheduler-cell-hover));
+  }
+
+  .scheduler-weekend {
+    background-color: hsl(var(--scheduler-weekend-bg));
+  }
+
+  .scheduler-today {
+    background-color: hsl(var(--scheduler-today-bg));
+  }
+
+  .shift-block {
+    @apply rounded-md px-2 py-1 text-xs font-medium transition-all duration-200 cursor-pointer;
+  }
+
+  .shift-block:hover {
+    @apply shadow-sm scale-[1.02];
+  }
+
+  .shift-standard {
+    background-color: hsl(var(--shift-standard-bg));
+    color: hsl(var(--shift-standard));
+    border: 1px solid hsl(var(--shift-standard-border));
+  }
+
+  .shift-external {
+    background-color: hsl(var(--shift-external-bg));
+    color: hsl(var(--shift-external));
+    border: 1px solid hsl(var(--shift-external-border));
+  }
+
+  .shift-wish {
+    background-color: hsl(var(--shift-wish-bg));
+    color: hsl(var(--shift-wish));
+    border: 1px dashed hsl(var(--shift-wish-border));
+  }
+
+  .vacation-block {
+    background-color: hsl(var(--vacation-bg));
+    color: hsl(var(--vacation));
+    border: 1px solid hsl(var(--vacation-border));
+  }
+
+  .absence-block {
+    @apply rounded-md px-2 py-1 text-xs font-medium transition-all duration-200 cursor-pointer;
+    background-color: hsl(var(--absence-bg));
+    color: hsl(var(--absence));
+    border: 1px solid hsl(var(--absence-border));
+  }
+
+  .absence-block:hover {
+    @apply shadow-sm scale-[1.02];
+  }
+
+  .absence-block-allowed {
+    background-color: hsl(var(--absence-bg));
+    color: hsl(var(--absence));
+    border: 2px dashed hsl(var(--absence-border));
+  }
+
+  /* Toggle button group styles */
+  .toggle-group-item {
+    @apply px-3 py-1.5 text-sm font-medium transition-all duration-200;
+  }
+
+  .toggle-group-item[data-state="on"] {
+    @apply bg-primary text-primary-foreground shadow-sm;
+  }
+
+  .toggle-group-item[data-state="off"] {
+    @apply bg-secondary text-secondary-foreground hover:bg-accent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
